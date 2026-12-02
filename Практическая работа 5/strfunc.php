@@ -55,10 +55,18 @@
     ?>
     <h2>Задание 7</h2>
     <?php 
-    $str = "банаааан и ааааабрикос";
-    $parts = preg_split("/[^а]+/u", $str);
-    $lengths = array_map('mb_strlen', $parts);
-    echo max($lengths);
+    $str = "baaanaaaaaaana aaaaaaaaaaaaaaple";
+    $otherChars = str_replace('a', '', count_chars($str, 3));
+    if ($otherChars != '') {
+        $onlyA = strtr($str, $otherChars, str_repeat(' ', strlen($otherChars)));
+    } 
+    else {
+        $onlyA = $str;
+    }
+    $sequences = explode(' ', $onlyA);
+    $lengths = array_map('strlen', $sequences);
+    $maxCount = max($lengths);
+    echo $maxCount;
     ?>
     <h2>Задание 8</h2>
     <?php 
