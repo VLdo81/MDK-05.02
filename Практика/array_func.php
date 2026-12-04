@@ -54,5 +54,29 @@
     }
     echo array_reduce($nums, 'sum', 0);
     ?>
+    <h2>Пользовательская сортировка - usort</h2>
+    <?php 
+    $words = ['one', 'two', 'three', 'four'];
+    function compare($a, $b) {
+        $la = strlen($a);
+        $lb = strlen($b);
+        if ($la > $lb) return 1;
+        elseif ($la < $lb) return 0;
+        else return -1;
+    }
+    usort($words, 'compare');
+    print_r($words);
+    echo '<h2>Обычная сортировка строк</h2>';
+    sort($words);
+    print_r($words)
+    ?>
+    <h2>Применение функции к элементу - array_walk</h2>
+    <?php 
+    function square(&$a, $i) {
+        $a **= 2;
+    }
+    array_walk($nums, 'square');
+    print_r($nums);
+    ?>
 </body>
 </html>
