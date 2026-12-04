@@ -22,5 +22,37 @@
     <?php 
     echo array_search(8, $res);
     ?>
+    <h2>Функции, изменяющие массив - sort</h2>
+    <?php 
+    sort($nums);
+    var_dump($nums);
+    ?>
+    <h2>Перемешивание массива - shuffle</h2>
+    <?php 
+    shuffle($nums);
+    var_dump($nums);
+    ?>
+    <h2>Применение коллбека к элементам массива - array_map</h2>
+    <?php 
+    function double($a) {
+        return $a * 2;
+    }
+    var_dump(array_map('double', $nums));
+    ?>
+    <h2>Фильтрация массива - array_filter</h2>
+    <?php 
+    function isPositive($a) {
+        return $a > 0;
+    }
+    $nums3 = [6, 67, -8, -79];
+    var_dump(array_filter($nums3, 'isPositive'));
+    ?>
+    <h2>Получение одного значения - array_reduce</h2>
+    <?php 
+    function sum($summ, $a) {
+        return $summ + $a;
+    }
+    echo array_reduce($nums, 'sum', 0);
+    ?>
 </body>
 </html>
