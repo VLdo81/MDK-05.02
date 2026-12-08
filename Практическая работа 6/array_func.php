@@ -63,5 +63,23 @@
     $percent = (count($oddNum) / count($num)) * 100; // count подсчитывает общее количество элементов
     echo "Нечётный чисел: $percent%";
     ?>
+    <h2>Задание 8</h2>
+    <?php 
+    $num = [67, 69, 44, -42, 0, 777];
+    function isPrime($a) {
+        if ($a < 2) {
+            return false;
+        }
+        for ($i = 2; $i <= sqrt($a); $i++) {
+            if ($a % $i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+    $primeIndex = array_filter($num, "isPrime", ARRAY_FILTER_USE_KEY); // ARRAY_FILTER_USE_KEY передаёт в callback-функцию ключи (индексы) массива вместо значений
+    $sum = array_sum($primeIndex);
+    echo "Сумма: $sum"
+    ?>
 </body>
 </html>
