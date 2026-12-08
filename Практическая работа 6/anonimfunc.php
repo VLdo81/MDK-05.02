@@ -32,7 +32,15 @@
     <?php 
     $nums = [42, 67, 52, 69];
     $count = count($nums);
-    
+    $sum = array_reduce($nums, function ($carry, $num) {
+        return $carry + $num;
+    }, 0);
+    $product = array_reduce($nums, function ($carry, $num) {
+        return $carry * $num;
+    }, 1);
+    $arithmeticMean = $sum / $count;
+    $geometricMean = pow($product, 1 / $count);
+    echo "Среднее арифметическое: $arithmeticMean <br> Среднее геометрическое: $geometricMean";
     ?>
 </body>
 </html>
