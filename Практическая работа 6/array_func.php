@@ -30,5 +30,38 @@
     [$num[$maxIndex], $num[$minIndex]] = [$num[$minIndex], $num[$maxIndex]]; // меняем элементы местами
     print_r($num);
     ?>
+    <h2>Задание 4</h2>
+    <?php 
+    $nums = [-4, 0, 42, 0, 67, 0];
+    $zeroIndexes = array_keys($nums, 0, true); // возвращает массив ключей, второ2й параметр принимает исходное значение
+    print_r($zeroIndexes);
+    ?>
+    <h2>Задание 5</h2>
+    <?php 
+    $nums = [-4, 0, 42, 0, 67, 0];
+    function wz($a) {
+        return $a != 0;
+    }
+    $withoutZero = array_filter($nums, "wz"); // оставляет в массиве только те элементы, для которых функция вернула true
+    print_r($withoutZero);
+    ?>
+    <h2>Задание 6</h2>
+    <?php 
+    $unindexed = [2 => 1, 5 => 2, 9 => 3];
+    $reindexed = array_values($unindexed); // извлекает все значения массива и заново их нумерует по порядку
+    print_r($reindexed);
+    $reindexedArray4 = array_values($zeroIndexes);
+    print_r($reindexedArray4);
+    ?>
+    <h2>Задание 7</h2>
+    <?php 
+    $num = [67, 69, 44, -42, 0, 777];
+    function odd($a) {
+        return $a % 2 != 0;
+    }
+    $oddNum = array_filter($num, "odd");
+    $percent = (count($oddNum) / count($num)) * 100; // count подсчитывает общее количество элементов
+    echo "Нечётный чисел: $percent%";
+    ?>
 </body>
 </html>
